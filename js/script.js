@@ -1,45 +1,30 @@
-document.body.style.margin = '0';
-document.body.style.backgroundColor = '#111';
-document.body.style.display = 'flex';
-document.body.style.flexDirection = 'column';
-document.body.style.alignItems = 'center';
-document.body.style.justifyContent = 'center';
-document.body.style.height = '100vh';
-document.body.style.fontFamily = 'sans-serif';
-
 const answers = [
-    "Yes", 
-    "No", 
-    "Maybe", 
-    "Very doubtful", 
-    "Ask again later", 
+    "Yes",
+    "No",
+    "Maybe",
+    "Very doubtful",
+    "Ask again later",
     "Without a doubt"
 ];
 
+if (!document.getElementById('themeBtn')) {
+    const themeBtn = document.createElement('button');
+    themeBtn.id = 'themeBtn';
+    themeBtn.innerText = '🌙 Theme';
+    themeBtn.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        themeBtn.innerText = document.body.classList.contains('dark') ? '☀️ Theme' : '🌙 Theme';
+    });
+    document.body.appendChild(themeBtn);
+}
+
 const appContainer = document.createElement('div');
-appContainer.style.border = '2px solid #00ff00';
-appContainer.style.padding = '40px';
-appContainer.style.borderRadius = '10px';
-appContainer.style.backgroundColor = '#1a1a2e';
-appContainer.style.display = 'flex';
-appContainer.style.flexDirection = 'column';
-appContainer.style.alignItems = 'center';
-appContainer.style.boxShadow = '0 0 15px rgba(0, 255, 0, 0.3)';
+appContainer.className = 'magic-app';
 
 const questionInput = document.createElement('input');
 questionInput.type = 'text';
+questionInput.className = 'magic-input';
 questionInput.placeholder = 'Чи буде завтра MANGO?';
-questionInput.style.padding = '15px 30px';
-questionInput.style.fontSize = '18px';
-questionInput.style.borderRadius = '25px';
-questionInput.style.border = 'none';
-questionInput.style.marginBottom = '30px';
-questionInput.style.width = '350px';
-questionInput.style.textAlign = 'center';
-questionInput.style.backgroundColor = '#e6ccff';
-questionInput.style.color = '#333';
-questionInput.style.outline = 'none';
-
 const magicBall = document.createElement('div');
 magicBall.style.position = 'relative';
 magicBall.style.width = '300px';
@@ -62,6 +47,110 @@ answerText.innerText = '';
 
 const style = document.createElement('style');
 style.innerHTML = `
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    :root {
+        --bg-page: #f3f4f6;
+        --bg-card: #ffffff;
+        --bg-player: #f9fafb;
+        --border-player: #e5e7eb;
+        --text-main: #111827;
+        --text-muted: #4b5563;
+        --accent: #2563eb;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    body.dark {
+        --bg-page: #0f172a;
+        --bg-card: #1e293b;
+        --bg-player: #0f172a;
+        --border-player: #334155;
+        --text-main: #f8fafc;
+        --text-muted: #94a3b8;
+        --accent: #3b82f6;
+        --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    body {
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: var(--bg-page);
+        color: var(--text-main);
+        transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .magic-app {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+        padding: 28px 32px;
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-player);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .magic-input {
+        width: 350px;
+        max-width: 100%;
+        padding: 14px 20px;
+        font-family: inherit;
+        font-size: 16px;
+        text-align: center;
+        border-radius: 12px;
+        border: 1px solid var(--border-player);
+        background-color: var(--bg-player);
+        color: var(--text-main);
+        outline: none;
+        transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .magic-input::placeholder {
+        color: var(--text-muted);
+    }
+
+    .magic-input:focus {
+        border-color: var(--accent);
+    }
+
+    #themeBtn {
+        position: absolute;
+        right: 20px;
+        top: 20px;
+        padding: 10px 18px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        border-radius: 8px;
+        cursor: pointer;
+        background-color: var(--bg-card);
+        color: var(--text-main);
+        border: 1px solid var(--border-player);
+        box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 600px) {
+        .magic-app {
+            width: 100%;
+            max-width: 360px;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .magic-input {
+            width: 100%;
+        }
+    }
+
     @keyframes steamFade {
         0% { transform: translateY(0) scale(1); opacity: 0.8; }
         100% { transform: translateY(-150px) scale(3); opacity: 0; }
@@ -90,10 +179,10 @@ function createSteamEffect() {
         const size = Math.random() * 30 + 20;
         particle.style.width = `${size}px`;
         particle.style.height = `${size}px`;
-        
+
         const leftPos = Math.random() * 200 + 50;
         const topPos = Math.random() * 100 + 100;
-        
+
         particle.style.left = `${leftPos}px`;
         particle.style.top = `${topPos}px`;
         particle.style.animationDelay = `${Math.random() * 0.3}s`;
@@ -106,7 +195,7 @@ function createSteamEffect() {
 
 function getAnswer() {
     const question = questionInput.value.trim();
-    if (questionInput.value.trim() === '') {
+    if (question === '') {
         answerText.innerText = 'Where question?';
         answerText.style.fontSize = '30px';
         return;
@@ -116,7 +205,7 @@ function getAnswer() {
         answerText.style.fontSize = '24px';
         return;
     }
-    
+
     magicBall.style.transform = 'scale(0.95)';
     setTimeout(() => magicBall.style.transform = 'scale(1)', 100);
     createSteamEffect();
@@ -124,4 +213,5 @@ function getAnswer() {
     answerText.innerText = answers[randomIndex];
     answerText.style.fontSize = '32px';
 }
+
 magicBall.addEventListener('click', getAnswer);
